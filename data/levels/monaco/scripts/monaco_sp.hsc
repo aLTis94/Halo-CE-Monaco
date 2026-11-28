@@ -39,7 +39,7 @@
 	(vehicle_load_magic car0 "" (player0))
 	(if (!= (player1) none) (object_teleport car1 spawn1))
 	(vehicle_load_magic car1 "" (player1))
-
+	;*
 	(sleep 160)
 	(print "3 2 1")
 	(sound_impulse_start "levels\monaco\sound\race_start" none 1)
@@ -54,7 +54,7 @@
 	(object_create red_light1)
 	
 	(sleep 50)
-	(print "gooo")
+	(print "gooo")*;
 	(player_enable_input true)
 	(object_destroy_containing red_light)
 	
@@ -158,7 +158,7 @@
 	(set timer_seconds (modulo (/ (game_time_authoritative) 30) 60))
 )
 
-;*(script continuous speedo
+(script continuous speedo
 	(speed car0 dummy0)
 )
 
@@ -177,7 +177,7 @@
 	
 	(objects_attach car "" dummy "")
 	(objects_detach car dummy)
-)*;
+)
 
 ;*(script startup get_accel
 	(sleep 50)
