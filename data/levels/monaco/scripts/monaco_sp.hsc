@@ -31,6 +31,7 @@
 )
 
 (script static void sp_race
+	(sleep_forever)
 	(object_create_containing car)
 	(player_enable_input false)
 	(sound_impulse_start "levels\monaco\sound\gentlemen_start_your_engines" none 1)
