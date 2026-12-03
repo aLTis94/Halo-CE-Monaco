@@ -31,6 +31,7 @@
 )
 
 (script static void sp_race
+	(object_teleport car1 spawn1)
 	(sleep_forever)
 	(object_create_containing car)
 	(player_enable_input false)
@@ -146,7 +147,7 @@
 	(print "a12")
 	(checkpoint a0 id true)
 	(print "a0")
-)
+) 
 
 (script continuous timer
 	(sleep 1)
@@ -159,12 +160,18 @@
 	(set timer_seconds (modulo (/ (game_time_authoritative) 30) 60))
 )
 
-(script continuous speedo
-	(speed car0 dummy0)
+(script continuous car_hp
+	(if (< (unit_get_shield car0) 1) (inspect (unit_get_shield car0)))
+	(if (< (unit_get_shield car1) 1) (inspect (unit_get_shield car1)))
 )
 
+;(script continuous speedo
+;	(cls)
+;	(speed car0 dummy0)
+;	(speed car1 dummy1)
+;)
+
 (script static void (speed (unit car) (object dummy))
-	;(cls)
 	(set temp (- (objects_distance_to_object car dummy) 0.118159))
 	;(inspect temp)
 	(set temp (* temp 108000)) ; ticks to hours
@@ -172,9 +179,9 @@
 	;(print "world units per hour")
 	;(inspect temp)
 	
-	;(print "km/h")
+	(print "km/h")
 	(set temp (* temp 0.003048)) ;world units to km
-	;(inspect temp)
+	(inspect temp)
 	
 	(objects_attach car "" dummy "")
 	(objects_detach car dummy)
