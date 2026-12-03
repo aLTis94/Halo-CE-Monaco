@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Metadata>
+  <Header>
+    <MainRev>0</MainRev>
+    <PointRev>6</PointRev>
+    <Description>Forged in Foundry</Description>
+    <Created>2026-12-02 12:22:10</Created>
+    <By>Zach</By>
+    <DirectoryType>TAE.Shared.NWOAssetDirectory</DirectoryType>
+    <Schema>1</Schema>
+    <SourceBlend>H:\models\f1 mod\interlagos\interlagos.blend</SourceBlend>
+    <BlenderVersion>5.3.0</BlenderVersion>
+    <FoundryVersion>2.0.4</FoundryVersion>
+    <AnimationOnly>False</AnimationOnly>
+  </Header>
+  <FaceCollections/>
+</Metadata>
