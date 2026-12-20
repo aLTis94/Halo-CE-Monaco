@@ -32,16 +32,19 @@
 
 (script static void sp_race
 	(object_teleport car1 spawn1)
-	(sleep_forever)
+	(object_teleport car2 spawn2)
+	(object_teleport car3 spawn3)
+	;(sleep_forever)
 	(object_create_containing car)
-	(player_enable_input false)
+	;(player_enable_input false)
 	(sound_impulse_start "levels\monaco\sound\gentlemen_start_your_engines" none 1)
 	
 	(if (!= (player0) none) (object_teleport car0 spawn0))
-	(vehicle_load_magic car0 "" (player0))
+	;(vehicle_load_magic car0 "" (player0))
+	(vehicle_load_magic car3 "" (player0))
 	(if (!= (player1) none) (object_teleport car1 spawn1))
 	(vehicle_load_magic car1 "" (player1))
-	;*
+	
 	(sleep 160)
 	(print "3 2 1")
 	(sound_impulse_start "levels\monaco\sound\race_start" none 1)
@@ -56,7 +59,7 @@
 	(object_create red_light1)
 	
 	(sleep 50)
-	(print "gooo")*;
+	(print "gooo")
 	(player_enable_input true)
 	(object_destroy_containing red_light)
 	
@@ -160,10 +163,10 @@
 	(set timer_seconds (modulo (/ (game_time_authoritative) 30) 60))
 )
 
-(script continuous car_hp
-	(if (< (unit_get_shield car0) 1) (inspect (unit_get_shield car0)))
-	(if (< (unit_get_shield car1) 1) (inspect (unit_get_shield car1)))
-)
+;(script continuous car_hp
+;	(if (< (unit_get_shield car0) 1) (inspect (unit_get_shield car0)))
+;	(if (< (unit_get_shield car1) 1) (inspect (unit_get_shield car1)))
+;)
 
 ;(script continuous speedo
 ;	(cls)

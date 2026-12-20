@@ -50,7 +50,7 @@
 			(print "is sp!")
 			(set is_mp 0)
 			;(vehicle_load_magic car0 "" (player0))
-			(vehicle_load_magic car1 "" (player1))
+			;(vehicle_load_magic car1 "" (player1))
 			(if (!= (player0) none) (object_teleport car0 spawn0))
 			(if (!= (player1) none) (object_teleport car1 spawn1))
 			(object_destroy_containing "mp")
@@ -215,6 +215,14 @@
 		(damage_object "levels\monaco\effects\damage\heal" (vehicle_driver car))
 	)
 )
+
+;(script continuous hide_fp_weapon ;this only works in tag test :(
+	;(units_set_desired_flashlight_state (players) true)
+	;(if (unit_get_current_flashlight_state (unit (list_get (local_players) 0)))
+	;	(set rasterizer_first_person_weapon_far_clip_distance 1024)
+	;	(set rasterizer_first_person_weapon_far_clip_distance 0.001)
+	;)
+;)
 
 ;*(script continuous engine_light
 	(if (> (unit_get_health (vehicle_driver car0)) 0.33)
