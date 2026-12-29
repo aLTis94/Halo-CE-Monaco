@@ -36,7 +36,7 @@
 	(object_teleport car3 spawn3)
 	;(sleep_forever)
 	(object_create_containing car)
-	(player_enable_input false)
+	;(player_enable_input false)
 	(sound_impulse_start "levels\monaco\sound\gentlemen_start_your_engines" none 1)
 	
 	(if (!= (player0) none) (object_teleport car0 spawn0))
